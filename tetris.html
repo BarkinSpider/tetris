@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Twinkle Tetris</title>
+<title>Twinkle Tetris v1.1.0</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box;
       -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; }
@@ -57,7 +57,7 @@
 <body>
 <div id="app">
   <div id="titleBar">
-    <span id="titleText" class="shimmer">✨ Twinkle Tetris ✨</span>
+    <span id="titleText" class="shimmer">✨ Twinkle Tetris v1.1.0 ✨</span>
     <span id="muteBtn">🔊</span>
   </div>
 
@@ -633,8 +633,12 @@
   function drawNext() {
     nctx.fillStyle = theme.bg;
     nctx.fillRect(0, 0, 132, 48);
-    for (let i = 0; i < 3; i++) {
-      if (queue[i]) drawMini(nctx, queue[i], i * 44, 0, 44, 48, 9, false);
+    // The piece that spawns next is `nextPiece`; the queue holds what follows it.
+    const types = [];
+    if (nextPiece) types.push(nextPiece.type);
+    for (let i = 0; i < queue.length && types.length < 3; i++) types.push(queue[i]);
+    for (let i = 0; i < types.length; i++) {
+      drawMini(nctx, types[i], i * 44, 0, 44, 48, 9, false);
     }
   }
 
