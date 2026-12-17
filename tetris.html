@@ -495,12 +495,12 @@
     const rows = clearing.rows;
     clearing = null;
 
-    // collapse
+    // collapse (spawn sparkles first so they sample the cleared rows' colors)
+    spawnClearSparkles(rows);
     const remaining = [];
     for (let y = 0; y < ROWS; y++) if (rows.indexOf(y) === -1) remaining.push(grid[y]);
     while (remaining.length < ROWS) remaining.unshift(newRow());
     grid = remaining;
-    spawnClearSparkles(rows);
 
     // scoring
     const cleared = rows.length;
@@ -684,17 +684,19 @@
             const el = now - held.down.t;
             if (el >= SOFT_ARR) {
               const target = 1 + Math.floor((el - SOFT_ARR) / SOFT_ARR);
-              while (held.down.steps < target) { held.down.steps++; softDrop(); }
+              while (held.down && held.down.steps < target) { held.down.steps++; softDrop(); }
             }
           }
 
-          if (collides(piece, 0, 1)) {
-            // grounded: lock delay
-            lockTimer += dt;
-            if (lockTimer >= LOCK_DELAY) lockPiece();
-          } else {
-            lockTimer = 0;
-            if (now - lastDrop >= dropInterval) { piece.y++; lastDrop = now; }
+          if (piece) {
+            if (collides(piece, 0, 1)) {
+              // grounded: lock delay
+              lockTimer += dt;
+              if (lockTimer >= LOCK_DELAY) lockPiece();
+            } else {
+              lockTimer = 0;
+              if (now - lastDrop >= dropInterval) { piece.y++; lastDrop = now; }
+            }
           }
         }
         updateParticles(dt);
