@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
-injectIntoGlobalHook(window);
-window.$RefreshReg$ = () => {};
-window.$RefreshSig$ = () => (type) => type;</script>
-
-  <script type="module" src="/@vite/client"></script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -71,7 +64,7 @@ window.$RefreshSig$ = () => (type) => type;</script>
     <canvas id="board"></canvas>
     <div id="overlay">
       <h1 id="ovTitle" class="shimmer">Twinkle Tetris</h1>
-      <p id="ovText">Drag ← → to move<br>Drag ↓ to soft drop<br>Tap or swipe ↑ to rotate<br>Flick ↓ fast to hard drop</p>
+      <p id="ovText">Drag ← → to move<br>Drag ↓ to soft drop<br>Tap or swipe ↑ to rotate<br>Flick ↓ fast to hard drop<br>Keys: A/D move · S soft drop · W rotate · Space hard drop · P pause</p>
       <button id="startBtn">Play</button>
     </div>
   </div>
@@ -643,11 +636,13 @@ window.$RefreshSig$ = () => (type) => type;</script>
       return;
     }
     if (!running || paused) return;
-    if (e.key === 'ArrowLeft')  move(-1);
-    if (e.key === 'ArrowRight') move(1);
-    if (e.key === 'ArrowDown')  softDrop();
-    if (e.key === 'ArrowUp')    rotatePiece(piece);
-    if (e.key === ' ')          { e.preventDefault(); hardDrop(); }
+    switch (e.key) {
+      case 'ArrowLeft': case 'a': case 'A': move(-1); break;
+      case 'ArrowRight': case 'd': case 'D': move(1); break;
+      case 'ArrowDown': case 's': case 'S': softDrop(); break;
+      case 'ArrowUp': case 'w': case 'W': rotatePiece(piece); break;
+      case ' ': e.preventDefault(); hardDrop(); break;
+    }
   });
 
   document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
